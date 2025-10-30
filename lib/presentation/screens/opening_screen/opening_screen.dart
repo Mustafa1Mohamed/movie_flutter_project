@@ -8,13 +8,16 @@ class OpeningScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
     return Scaffold(
       body: SizedBox(
-        height: MediaQuery.of(context).size.height,
+        height: size.height,
         child: Stack(
           children: [
+            // Background Movie Image
             Container(
-              height: MediaQuery.of(context).size.height * 0.8,
+              height: size.height * 0.8,
               decoration: const BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage('assets/images/spider.jpg'),
@@ -22,10 +25,12 @@ class OpeningScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Top gradient overlay
             RotatedBox(
               quarterTurns: 2,
               child: Container(
-                height: MediaQuery.of(context).size.height * 0.4,
+                height: size.height * 0.4,
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
@@ -35,13 +40,15 @@ class OpeningScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            // App Title
             Positioned(
               top: 64,
               left: 0,
               right: 0,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                children: const [
                   Text(
                     'Movi',
                     style: TextStyle(
@@ -62,12 +69,13 @@ class OpeningScreen extends StatelessWidget {
               ),
             ),
 
+            // Bottom gradient overlay
             Positioned(
               bottom: 0,
               left: 0,
               right: 0,
               child: Container(
-                height: MediaQuery.of(context).size.height * 0.4,
+                height: size.height * 0.4,
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
@@ -77,12 +85,14 @@ class OpeningScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Description text
             Positioned(
-              bottom: MediaQuery.of(context).size.height * 0.3,
+              bottom: size.height * 0.3,
               left: 20,
               right: 20,
-              child: Text(
-                'Watch your favourite movie or series on only one platform.You cat watch it anytime and anywhere',
+              child: const Text(
+                'Watch your favourite movie or series on only one platform. You can watch it anytime and anywhere.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 15,
@@ -91,16 +101,16 @@ class OpeningScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Sign In Button
             Positioned(
-              bottom: MediaQuery.of(context).size.height * 0.18,
+              bottom: size.height * 0.18,
               left: 20,
               right: 20,
               child: CustomButton(
-                onTap: () {
-                  Navigator.pushNamed(context, Routes.login);
-                },
+                onTap: () => Navigator.pushNamed(context, Routes.login),
                 color: Colors.red,
-                child: Text(
+                child: const Text(
                   'Sign in',
                   style: TextStyle(
                     fontSize: 25,
@@ -110,12 +120,14 @@ class OpeningScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Google sign in button
             Positioned(
-              bottom: MediaQuery.of(context).size.height * 0.08,
+              bottom: size.height * 0.08,
               left: 20,
               right: 20,
               child: CustomButton(
-                color: Color(0xff2B2A2A),
+                color: const Color(0xff2B2A2A),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -125,7 +137,7 @@ class OpeningScreen extends StatelessWidget {
                       width: 28,
                     ),
                     const SizedBox(width: 15),
-                    Text(
+                    const Text(
                       'Continue with Google',
                       style: TextStyle(
                         fontSize: 25,
