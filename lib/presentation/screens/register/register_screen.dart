@@ -5,15 +5,21 @@ import 'package:movie_flutter_project/core/cache/cache_helper.dart';
 import 'package:movie_flutter_project/presentation/widgets/custom_button.dart';
 import 'package:movie_flutter_project/presentation/widgets/custom_text_field.dart';
 
-class RegisterScreen extends StatelessWidget {
+class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
   @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+   bool obscure = true;
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  @override
   Widget build(BuildContext context) {
-    GlobalKey<FormState> formKey = GlobalKey<FormState>();
-    TextEditingController nameController = TextEditingController();
-    TextEditingController emailController = TextEditingController();
-    TextEditingController passwordController = TextEditingController();
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -57,6 +63,14 @@ class RegisterScreen extends StatelessWidget {
                         CustomTextField(
                           controller: passwordController,
                           hint: 'Password',
+                          obscureText: obscure,
+                          suffixIcon: IconButton(onPressed: (){
+                            setState(() {
+                              obscure = !obscure;
+                            });
+                          }, icon:Icon(
+                            obscure?Icons.visibility:Icons.visibility_off
+                          ) ),
                         ),
                         const SizedBox(height: 20),
                         Row(
@@ -114,9 +128,7 @@ class RegisterScreen extends StatelessWidget {
                                 );
                                 await CacheHelper.setCurrentUser(
                                   key: 'currentUser',
-                                  value: jsonEncode(
-                                    newUser,
-                                  ),
+                                  value: jsonEncode(newUser),
                                 );
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(

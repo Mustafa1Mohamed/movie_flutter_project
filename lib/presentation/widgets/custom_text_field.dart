@@ -3,35 +3,39 @@ import 'package:flutter/material.dart';
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hint;
-
+  final Widget? suffixIcon;
+  final bool obscureText;
   const CustomTextField({
     super.key,
     required this.controller,
     required this.hint,
+    this.suffixIcon,
+    this.obscureText = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      validator: (value){
-        if(hint=='Email'){
-          if(value!.isEmpty){
+      obscureText: obscureText,
+      validator: (value) {
+        if (hint == 'Email') {
+          if (value!.isEmpty) {
             return 'Please enter your email';
-          }else if(!value.contains('@') || !value.contains('.')){
+          } else if (!value.contains('@') || !value.contains('.')) {
             return 'Please enter a valid email';
-          }else{
+          } else {
             return null;
           }
-        }else if(hint=='Password'){
-          if(value!.isEmpty){
+        } else if (hint == 'Password') {
+          if (value!.isEmpty) {
             return 'Please enter your password';
-          }else if(value.length<6){
+          } else if (value.length < 6) {
             return 'Password must be at least 6 characters';
-          }else{
+          } else {
             return null;
           }
-        }else if(hint=='Name'){
-          if(value!.isEmpty){
+        } else if (hint == 'Name') {
+          if (value!.isEmpty) {
             return 'Please enter your name';
           }
         }
@@ -40,6 +44,7 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
+        suffixIcon: suffixIcon,
         hintText: hint,
         hintStyle: const TextStyle(color: Colors.white70),
         filled: true,
